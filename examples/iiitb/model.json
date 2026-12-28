@@ -1,0 +1,26 @@
+{
+  "name": "iiitb-faculty-and-students",
+  "contexts": {
+    "S1": { "states": [1, 2, 3], "initial": 1, "ring": true },
+    "S2": { "states": [4, 5, 6], "initial": 4, "ring": true, "parent": "S1" },
+    "S3": { "states": [7, 8, 9, 10], "initial": 7, "ring": true },
+    "S4": { "states": [14, 15, 16], "initial": 14, "ring": true },
+    "S5": { "states": [11, 12, 13], "initial": 11, "ring": true },
+    "S6": { "states": [17, 18], "initial": 17, "ring": true }
+  },
+  "edges": [
+    { "from": 2, "key": "Enter", "to": "S2" },
+    { "from": 4, "key": "Enter", "to": "S5" },
+    { "from": 5, "key": "Enter", "to": "S3" },
+    { "from": 9, "key": "Enter", "to": "S4" },
+    { "from": 12, "key": "Enter", "to": "S6" },
+    { "from": 15, "key": "Enter", "to": "S3" }
+  ],
+  "exits": [
+    { "context": "S2", "key": "Esc", "to": 2 },
+    { "context": "S3", "key": "Esc", "to": "S1" },
+    { "context": "S4", "key": "Esc", "to": "S3" },
+    { "context": "S5", "key": "Esc", "to": "S1" },
+    { "context": "S6", "key": "Esc", "to": "S5" }
+  ]
+}
