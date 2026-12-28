@@ -1,0 +1,11 @@
+schema: spec-driven
+context: |
+  Project: keyboard-effort, a research prototype (master's thesis).
+  Computes the minimum keystroke effort of navigational use cases on a
+  hierarchical statechart of keyboard focus.
+  Scope: navigational use cases only. Actuational use cases (guards, state
+  variables) are out of scope.
+  Definitions: a use case is an ordered sequence of tasks with a goal; it is
+  realized by a walk in the keyboard navigation graph; effort is the length of
+  the shortest realizing walk (traversal + context-switch keystrokes).
+  Stack: Python 3.10+, standard library only, pytest.
