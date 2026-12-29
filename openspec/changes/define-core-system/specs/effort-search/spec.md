@@ -66,3 +66,14 @@ The result SHALL report how many distinct shortest realizing walks tie for the m
 #### Scenario: Two equal routes round a ring
 - **WHEN** moving two steps forward with Tab and two steps back with Shift+Tab reach the same state in a four-state ring
 - **THEN** both walks SHALL be counted among the tied shortest walks and both SHALL be listable
+
+### Requirement: Command-line use
+The system SHALL provide a command that takes a model file and a use case file and prints the effort, its traversal and context-switch parts, the number of tied shortest walks and one shortest walk, or reports that the use case is unrealizable.
+
+#### Scenario: Realizable use case
+- **WHEN** the command is run on a model file and a use case file that has a realizing walk
+- **THEN** it SHALL print the effort split into traversal and context-switch, the number of tied shortest walks, and one shortest walk with each step shown as source, key and destination
+
+#### Scenario: Unrealizable use case
+- **WHEN** no realizing walk exists
+- **THEN** it SHALL say that the use case is unrealizable and SHALL print no walk
