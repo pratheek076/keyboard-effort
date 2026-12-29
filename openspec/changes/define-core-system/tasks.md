@@ -36,5 +36,5 @@
 
 ## 5. Check
 
-- [ ] 5.1 Run all tests and `openspec validate define-core-system`
-- [ ] 5.2 Walk through each spec requirement once and confirm that a test covers it
+- [x] 5.1 Run all tests and `openspec validate define-core-system`
+- [x] 5.2 Walk through each spec requirement once and confirm that a test covers it

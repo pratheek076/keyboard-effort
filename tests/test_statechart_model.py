@@ -75,7 +75,7 @@ def test_a_state_in_two_contexts_is_rejected():
 
 def test_same_identifier_for_a_state_and_a_context_is_rejected():
     bad = {"contexts": {"A": {"states": ["B"]}, "B": {"states": ["y"]}}}
-    with pytest.raises(ModelError, match="both a state and a context"):
+    with pytest.raises(ModelError, match="identifier B .*both a state and a context"):
         Statechart.from_dict(bad)
 
 
@@ -323,4 +323,73 @@ def test_unknown_state_in_a_transition_source_is_rejected():
 def test_unknown_context_in_an_exit_is_rejected():
     bad = {"contexts": {"A": {"states": ["a"]}}, "exits": [{"context": "Nope", "key": "Esc", "to": "a"}]}
     with pytest.raises(ModelError, match="Nope"):
+        Statechart.from_dict(bad)
+
+
+# ------------------------------------------- Checks the loader makes beyond the scenarios
+
+
+@pytest.mark.parametrize(
+    "bad, message",
+    [
+        ({"contexts": {"A": {"states": ["a"], "colour": "red"}}}, "unknown field"),
+        ({"contexts": {"A": {"states": ["a"], "parent": "Z"}}}, "unknown parent Z"),
+        (
+            {"contexts": {"A": {"states": ["a"], "parent": "B"}, "B": {"states": ["b"], "parent": "A"}}},
+            "loops",
+        ),
+        ({"contexts": {"A": {"states": ["a"], "initial": "nope"}}}, "nope"),
+        ({"contexts": {"A": {"states": ["a"]}, "B": {"states": ["b"]}}, "edges": [], "exits": [{"context": "A", "key": "Esc", "to": "zz"}]}, "zz"),
+        ({"contexts": {"A": {"states": ["a"], "ring": True, "order": ["a", "stranger"]}}}, "stranger"),
+        ({"contexts": {}}, "contexts"),
+    ],
+)
+def test_malformed_models_are_rejected_with_a_clear_error(bad, message):
+    with pytest.raises(ModelError, match=message):
+        Statechart.from_dict(bad)
+
+
+def test_a_declared_edge_back_to_the_same_state_is_kept():
+    model = {
+        "contexts": {"A": {"states": ["a"], "ring": True}},
+        "edges": [{"from": "a", "key": "Enter", "to": "a"}],
+    }
+    chart = Statechart.from_dict(model)
+    assert dst(chart, "a", "Enter") == "a"  # a reload costs a keystroke
+    assert chart.classify(edge(chart, "a", "Enter")) == TRAVERSAL
+
+
+def test_numbers_in_the_file_are_read_as_text():
+    chart = Statechart.from_dict({"contexts": {"A": {"states": [1, 2], "ring": True}}})
+    assert chart.states == ["1", "2"] and dst(chart, "1", "Tab") == "2"
+
+
+def test_explicit_focus_order_of_states_overrides_the_listing_order():
+    model = {"contexts": {"A": {"states": ["x", "y", "z"], "ring": True, "order": ["z", "x", "y"]}}}
+    chart = Statechart.from_dict(model)
+    assert dst(chart, "z", "Tab") == "x" and dst(chart, "y", "Tab") == "z"
+    assert chart.initial_state("A") == "z"  # no initial given: first state in focus order
+
+
+@pytest.mark.parametrize(
+    "bad, message",
+    [
+        ({"contexts": {"A": {"states": ["a"]}, "B": {"states": ["b"], "initial": "A"}}}, "not nested"),
+        ({"contexts": {"A": {"states": ["a"]}, "B": {"states": ["b"], "initial": "a"}}}, "not inside"),
+        ({"contexts": {"A": {"states": ["a"]}}, "edges": [{"from": "a", "to": "a"}]}, "missing key"),
+        ({"contexts": {"A": {"states": ["a"]}}, "exits": [{"context": "A", "to": "a"}]}, "missing key"),
+        (
+            {
+                "contexts": {"A": {"states": ["a", "b"]}},
+                "exits": [{"context": "A", "key": "Esc", "to": "a"}, {"context": "A", "key": "Esc", "to": "b"}],
+            },
+            "two different exits",
+        ),
+        ({"contexts": {"A": {"states": [True]}}}, "identifiers must be"),
+        ({"contexts": {"A": []}}, "expected an object"),
+        ({"contexts": {"A": {"states": []}}}, "no states"),
+    ],
+)
+def test_more_malformed_models(bad, message):
+    with pytest.raises(ModelError, match=message):
         Statechart.from_dict(bad)

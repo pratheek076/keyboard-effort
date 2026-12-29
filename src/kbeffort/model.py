@@ -171,9 +171,6 @@ class Statechart:
 
     # -------------------------------------------------------------- focus order
 
-    def children(self, ctx: str) -> list[str]:
-        return [c.name for c in self.contexts.values() if c.parent == ctx]
-
     def focus_order(self, ctx: str) -> list[str]:
         """The states of a context in focus order, with listed nested contexts spliced in."""
         c = self.contexts[ctx]

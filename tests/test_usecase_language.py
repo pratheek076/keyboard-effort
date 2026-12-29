@@ -218,3 +218,22 @@ def test_unknown_state_start_and_avoid_name_the_identifier(chart):
         validate(parse("usecase U\nstart nowhere\nT1: in S4\n"), chart)
     with pytest.raises(UseCaseError, match="S7"):
         validate(parse("usecase U\nstart S1\navoid S7\nT1: in S4\n"), chart)
+
+
+@pytest.mark.parametrize(
+    "text, message",
+    [
+        ("usecase U\nstart S1\nT1: in\n", "'in' needs a context"),
+        ("usecase U\nstart S1\nT1: in S4 at\n", "'at' needs a state"),
+        ("usecase U\nstart S1\nT1:\n", "needs 'in C'"),
+        ("usecase\nstart S1\nT1: in S4\n", "single name"),
+        ("usecase A\nusecase B\nstart S1\nT1: in S4\n", "already named A"),
+        ("usecase U\nstart\nT1: in S4\n", "single state or context"),
+        ("usecase U\nstart S1\nstart S2\nT1: in S4\n", "already given"),
+        ("usecase U\nstart S1\nnever\nT1: in S4\n", "exactly one key"),
+        ("usecase U\nstart S1\navoid S2 S3\nT1: in S4\n", "exactly one state or context"),
+    ],
+)
+def test_more_malformed_use_cases(text, message):
+    with pytest.raises(UseCaseError, match=message):
+        parse(text)
