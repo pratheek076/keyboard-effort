@@ -8,6 +8,7 @@ from .model import (
     ModelError,
     Statechart,
 )
+from .search import Result, shortest
 from .usecase import Task, UseCase, UseCaseError
 
 __all__ = [
@@ -16,8 +17,10 @@ __all__ = [
     "Context",
     "Edge",
     "ModelError",
+    "Result",
     "Statechart",
     "Task",
     "UseCase",
     "UseCaseError",
+    "shortest",
 ]

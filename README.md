@@ -9,6 +9,23 @@ Minimum keystroke effort of navigational use cases on a hierarchical keyboard-fo
 
 The requirements live in `openspec/`. Read `openspec/changes/define-core-system/` first.
 
+## Usage
+
+```bash
+kbeffort examples/iiitb/model.json examples/iiitb/find_supervisor.uc
+```
+
+```
+Use case FindSupervisorDetails
+Effort: 14 keystrokes = traversal 6 + context-switch 8
+Tied shortest walks: 2
+Walk:
+   1. 1 --Tab--> 2   (traversal)
+   ...
+```
+
+`--walks N` lists up to N tied shortest walks. Exit status is 0 for a realizable use case, 1 for an unrealizable one and 2 if a file cannot be read.
+
 ## Development
 
 ```bash

@@ -26,13 +26,13 @@
 
 ## 4. Effort search (spec: effort-search)
 
-- [ ] 4.1 Compile the tasks to the progress automaton, advancing at most one stage per keystroke and only on arrival by a keystroke
-- [ ] 4.2 Search the product of statechart and automaton for the shortest walk, honouring `never` and `avoid`, allowing revisits, and ending at the keystroke that completes the last task
-- [ ] 4.3 Report unrealizable use cases and return no walk for them
-- [ ] 4.4 Count the tied shortest walks and list them up to a limit
-- [ ] 4.5 Report the effort split into traversal and context-switch
-- [ ] 4.6 Add the `kbeffort` command that takes a model file and a use case file and prints the result
-- [ ] 4.7 Write a test for every scenario of the effort-search spec
+- [x] 4.1 Compile the tasks to the progress automaton, advancing at most one stage per keystroke and only on arrival by a keystroke
+- [x] 4.2 Search the product of statechart and automaton for the shortest walk, honouring `never` and `avoid`, allowing revisits, and ending at the keystroke that completes the last task
+- [x] 4.3 Report unrealizable use cases and return no walk for them
+- [x] 4.4 Count the tied shortest walks and list them up to a limit
+- [x] 4.5 Report the effort split into traversal and context-switch
+- [x] 4.6 Add the `kbeffort` command that takes a model file and a use case file and prints the result
+- [x] 4.7 Write a test for every scenario of the effort-search spec
 
 ## 5. Check
 
